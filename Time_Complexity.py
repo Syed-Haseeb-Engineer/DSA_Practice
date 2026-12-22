@@ -500,3 +500,45 @@ def trick_recurrence(n):
 
 for n in range(5):
     print(f"T({n}) = {trick_recurrence(n)}")
+    
+#%% 20. Generating Power Set (All Subsets) — Time Complexity: O(n * 2^n)
+"""
+CONCEPT:
+  Every element has 2 choices: INCLUDE or EXCLUDE.
+  For n elements, there are 2^n total subsets.
+
+RECURRENCE (decision tree):
+  T(n) = 2 * T(n - 1) + c   =>  2^n leaf nodes
+
+COST OF BUILDING OUTPUT:
+  Each of the 2^n subsets is copied into `result`.
+  Average subset size = n / 2  (worst case n)  =>  O(n) per subset
+
+BIG-O DERIVATION:
+  Total Time  = (2^n subsets) * O(n copy time) = O(n * 2^n)
+  Total Space = O(n * 2^n) to store output  (O(n) auxiliary call stack)
+
+EXAMPLE (nums = [1, 2, 3], n = 3):
+  2^3 = 8 subsets:
+  [], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]
+"""
+
+def power_set(nums):
+    result = []
+
+    def backtrack(index, current):
+        if index == len(nums):
+            result.append(current[:])   # O(n) copy at each of the 2^n leaves
+            return
+        # Choice 1: Include nums[index]
+        current.append(nums[index])
+        backtrack(index + 1, current)
+        current.pop()
+        # Choice 2: Exclude nums[index]
+        backtrack(index + 1, current)
+
+    backtrack(0, [])
+    return result
+
+nums = [1, 2, 3]
+print(power_set(nums))
