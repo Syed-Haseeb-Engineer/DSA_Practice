@@ -222,3 +222,281 @@ for i in range(0,len(L)//2):
     L[other]=temp
 print(L)
 #1+(n/2*(3+1+1))+1=O(n)
+
+#%% 12. Recursive Factorial — Time Complexity: O(n)
+"""
+LINE-BY-LINE COUNT (per call):
+- if n == 1:                  -> 1 op (comparison)
+-   return 1                  -> 1 op (base case)
+- else:
+-   return n * factorial(n-1) -> 3 ops (-, *, return) + recursive call T(n-1)
+
+RECURRENCE RELATION:
+  T(1) = 2                        (base case)
+  T(n) = T(n - 1) + c             (where c ≈ 4 constant ops)
+
+EXPANDING THE RECURRENCE:
+  T(n) = T(n - 1) + c
+       = T(n - 2) + 2c
+       = ...
+       = T(1) + (n - 1) * c
+       = cn + (2 - c)
+  For n = 5: 5 function calls (5 -> 4 -> 3 -> 2 -> 1)
+
+BIG-O DERIVATION:
+  Drop constants (c and 2 - c):
+  => Time Complexity  = O(n)  (Linear Time)
+  => Space Complexity = O(n)  (Call stack depth of n frames)
+
+KEY RULE:
+  One recursive call that decreases n by 1 each time -> T(n) = T(n-1) + O(1) -> O(n).
+  (Note: Use if n <= 1: if you also want to handle factorial(0) = 1.)
+"""
+
+def factorial(n):
+    if n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+print(factorial(5))
+#%% 13. Recursive Fibonacci — Time Complexity: O(2^n)
+"""
+LINE-BY-LINE COUNT (per call):
+- if n == 1 or n == 0:             -> ~3 ops (==, or, ==)
+-   return 1                       -> 1 op (base case)
+- else:
+-   return fib(n-1) + fib(n-2)     -> ~4 ops (-, -, +, return) + T(n-1) + T(n-2)
+
+RECURRENCE RELATION:
+  T(0) = T(1) = O(1)
+  T(n) = T(n - 1) + T(n - 2) + O(1)
+
+RECURSION TREE (roughly doubles every level):
+  Level 0: 1 call        (2^0)
+  Level 1: 2 calls       (2^1)
+  Level 2: 4 calls       (2^2)
+  ...
+  Level n: ~2^n calls    (2^n)
+  Total calls <= 1 + 2 + 4 + ... + 2^n = 2^(n+1) - 1
+
+BIG-O DERIVATION:
+  => Time Complexity  = O(2^n)   (Exponential Time; tight bound is O(1.618^n))
+  => Space Complexity = O(n)     (Max recursion call stack depth is n)
+
+KEY RULE:
+  - 1 recursive call  (n-1):        T(n) = T(n-1) + O(1)         -> O(n)
+  - 2 recursive calls (n-1 & n-2):  T(n) = T(n-1) + T(n-2) + O(1) -> O(2^n)
+"""
+
+def fib(n):
+    if n == 1 or n == 0:
+        return 1
+    else:
+        return fib(n - 1) + fib(n - 2)
+
+print(fib(6))  
+
+
+#note : its roughly 1.7n because it doesn't create full nodes
+#%% 14. Recursive Powers of 2 — Time Complexity: O(log n)
+"""
+LINE-BY-LINE COUNT (per call, n = num):
+- if num < 1:              -> 1 op
+- elif num == 1:           -> 1 op (+ print(1) + return 1 in base case)
+- else:
+    prev = power(num // 2) -> // (1) + = (1) + recursive call T(n/2)
+    curr = prev * 2        -> * (1) + = (1)
+    print(curr)            -> 1 op
+    return curr            -> 1 op
+
+RECURRENCE RELATION:
+  T(1) = O(1)
+  T(n) = T(n / 2) + c      (c ≈ 8 constant ops per call)
+
+EXPANDING THE RECURRENCE:
+  T(n) = T(n/2) + c
+       = T(n/4) + 2c
+       = ...
+       = T(1) + c * log2(n)
+  For n = 45: 45 -> 22 -> 11 -> 5 -> 2 -> 1 (6 calls, prints 1, 2, 4, 8, 16, 32)
+
+BIG-O DERIVATION:
+  Drop constants (T(1) and c):
+  => Time Complexity  = O(log n)  (Logarithmic Time)
+  => Space Complexity = O(log n)  (Call stack depth)
+
+KEY RULE:
+  1 recursive call that halves n each step -> T(n) = T(n/2) + O(1) -> O(log n).
+"""
+
+def power(num):
+    if num < 1:
+        return 0
+    elif num == 1:
+        print(1)
+        return 1
+    else:
+        prev = power(num // 2)
+        curr = prev * 2
+        print(curr)
+        return curr
+
+power(45)
+#%% 15. Manual Modulo Function — Time Complexity: O(1)
+"""
+LINE-BY-LINE COUNT:
+- if b <= 0:            -> 1 op (comparison)
+-   return -1           -> 1 op (skipped when b > 0)
+- div = a // b          -> 2 ops (//, =)
+- return a - div * b    -> 3 ops (*, -, return)
+
+TOTAL OPERATIONS:
+  T(a, b) = 1 + 2 + 3 = 6 ops  (when b > 0)
+  T(a, b) = 1 + 1     = 2 ops  (when b <= 0)
+  For mod(5, 3): div = 1, returns 5 - (1 * 3) = 2
+
+BIG-O DERIVATION:
+  No loops, no recursion; fixed number of arithmetic ops:
+  => Time Complexity  = O(1)  (Constant Time)
+  => Space Complexity = O(1)  (Only one local variable: div)
+"""
+
+def mod(a, b):
+    if b <= 0:
+        return -1
+    div = a // b
+    return a - div * b
+
+print(mod(5, 3))  # 2
+
+
+#%% 16. Sum of Digits — Time Complexity: O(log n)
+"""
+LINE-BY-LINE COUNT (n = num > 0, using //= 10):
+- total = 0           -> 1 op
+- while num > 0:      -> log10(n) iterations (num shrinks by 10x each step)
+    total += num % 10 -> 3 ops (%, +, =)
+    num //= 10        -> 2 ops (//, =)
+- return total        -> 1 op
+
+TOTAL OPERATIONS:
+  T(n) = 1 + log10(n) * (1 + 3 + 2) + 1 = 6 * log10(n) + 2
+  For n = 123: 3 iterations (123 -> 12 -> 1 -> 0), returns 6
+
+BIG-O DERIVATION:
+  Drop constants (+2 and *6):
+  => Time Complexity  = O(log n)  (Logarithmic Time, base 10)
+  => Space Complexity = O(1)      (Constant Space)
+
+BUG FIX:
+  Changed `num /= 10` (float division: 326 iters -> 6.666...) to `num //= 10`.
+"""
+
+def sum_digits(num):
+    total = 0
+    while num > 0:
+        total += num % 10
+        num //= 10
+    return total
+
+print(sum_digits(123))  # 6
+#%% 17. Exponential Recurrence T(n) = 2T(n-1) — Time Complexity: O(2^n)
+"""
+RECURRENCE RELATION:
+  T(n) = 2 * T(n - 1)   if n > 0
+  T(0) = 1              otherwise
+
+UNROLLING (BACK-SUBSTITUTION):
+  T(n) = 2 * T(n - 1)
+       = 2^2 * T(n - 2)
+       = 2^3 * T(n - 3)
+       = 2^k * T(n - k)
+
+  Base case when n - k = 0  =>  k = n:
+  T(n) = 2^n * T(0) = 2^n * 1 = 2^n
+
+BIG-O DERIVATION:
+  => Exact Closed Form: T(n) = 2^n
+  => Time Complexity:   O(2^n)   (Exponential Time)
+  => Space Complexity:  O(n)     (Max recursion call stack depth is n)
+
+KEY RULE:
+  Each call makes 2 sub-calls of size (n - 1) -> work doubles every level -> O(2^n).
+"""
+
+def exp_recurrence(n):
+    if n <= 0:
+        return 1
+    return exp_recurrence(n - 1) + exp_recurrence(n - 1)
+
+for n in range(5):
+    print(f"T({n}) = {exp_recurrence(n)}")
+
+
+#%% 18. Exponential Recurrence T(n) = 3T(n-1) — Time Complexity: O(3^n)
+"""
+RECURRENCE RELATION:
+  T(n) = 3 * T(n - 1)   if n > 0
+  T(0) = 1              otherwise
+
+UNROLLING (BACK-SUBSTITUTION):
+  T(n) = 3 * T(n - 1)
+       = 3^2 * T(n - 2)
+       = 3^3 * T(n - 3)
+       = 3^k * T(n - k)
+
+  Base case when n - k = 0  =>  k = n:
+  T(n) = 3^n * T(0) = 3^n * 1 = 3^n
+
+BIG-O DERIVATION:
+  => Exact Closed Form: T(n) = 3^n
+  => Time Complexity:   O(3^n)   (Exponential Time)
+  => Space Complexity:  O(n)     (Max recursion call stack depth is n)
+
+KEY RULE:
+  Each call makes 3 sub-calls of size (n - 1) -> work triples every level -> O(3^n).
+"""
+
+def exp3_recurrence(n):
+    if n <= 0:
+        return 1
+    return exp3_recurrence(n - 1) + exp3_recurrence(n - 1) + exp3_recurrence(n - 1)
+
+for n in range(5):
+    print(f"T({n}) = {exp3_recurrence(n)}")
+
+
+#%% 19. Trick Recurrence T(n) = 2T(n-1) - 1 — Time Complexity: O(1)
+"""
+RECURRENCE RELATION:
+  T(n) = 2 * T(n - 1) - 1   if n > 0
+  T(0) = 1                  otherwise
+
+UNROLLING (BACK-SUBSTITUTION):
+  T(n) = 2 * T(n - 1) - 1
+       = 2^2 * T(n - 2) - 2 - 1
+       = 2^3 * T(n - 3) - 4 - 2 - 1
+       = 2^k * T(n - k) - (2^k - 1)
+
+  Base case when n - k = 0  =>  k = n:
+  T(n) = 2^n * T(0) - (2^n - 1)
+       = 2^n * 1 - 2^n + 1
+       = 1
+
+BIG-O DERIVATION:
+  => Exact Closed Form: T(n) = 1
+  => Time Complexity:   O(1)   (Constant Time — classic trick question!)
+
+KEY CONTRAST:
+  T(n) = 2T(n-1) + 1, T(0) = 1  ->  2^(n+1) - 1  ->  O(2^n)
+  T(n) = 2T(n-1) - 1, T(0) = 1  ->  1            ->  O(1)
+"""
+
+def trick_recurrence(n):
+    if n <= 0:
+        return 1
+    return 2 * trick_recurrence(n - 1) - 1
+
+for n in range(5):
+    print(f"T({n}) = {trick_recurrence(n)}")
