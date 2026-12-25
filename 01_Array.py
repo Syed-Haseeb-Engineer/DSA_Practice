@@ -15,6 +15,7 @@ print(sys.getsizeof(L))
 
 
 # %% example of dynamic memory using loop
+import sys
 L=[]
 for i in range(100):
     print(i,sys.getsizeof(L))
@@ -45,14 +46,14 @@ for i in range(100):
 import ctypes # it use to create datatype like c programming
 
 class MeraList:
-    def __init__(self):
+    def __init__(self): #self is nothing but object of own class.
         self.size=1
         self.n=0
         #create a C type array with size=self.size
         self.A=self.__make_array(self.size)
     
     #len magic function
-    def __len__(self):
+    def __len__(self): #magic method/dunder method
         return self.n
 
     #magic method
@@ -63,8 +64,13 @@ class MeraList:
             result=result+str(self.A[i])+','
         return '['+result[:-1]+']'
 
+    #Tried gemini suggestion to reduce O(n^2) to O(n)
+    # def __str__(self):
+    #     parts = [str(self.A[i]) for i in range(self.n)]
+    #     return "[" + ",".join(parts) + "]"
+
     def __getitem__(self, index):
-        if 0<self.n:
+        if 0<=self.n:
             return self.A[index]
         else:
             return "IndexError - Index Out of Range"
@@ -77,8 +83,8 @@ class MeraList:
 
             self.n=self.n-1
             
-    #append function
-    def append(self,item):
+    #append method
+    def append(self,item): #note method is whatever in class. function means outside of class
         if self.n==self.size:
             #resize
             self.__resize(self.size*2) #creating and calling resize function
@@ -125,7 +131,7 @@ class MeraList:
             return pos
     def __resize(self,new_capacity):
         #create a new array with new capacity
-        B=self.__make_array(new_capacity)#callling make array function
+        B=self.__make_array(new_capacity)#callling make array method
         self.size=new_capacity
 
         #copy the content of A to B
