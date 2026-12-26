@@ -129,6 +129,14 @@ class MeraList:
             self.__delitem__(pos)
         else:
             return pos
+
+    #gemini generated need to understand    
+    def extend(self, iterable):
+        if iterable is self:
+            iterable = [self.A[i] for i in range(self.n)]
+        for item in iterable:
+            self.append(item)
+
     def __resize(self,new_capacity):
         #create a new array with new capacity
         B=self.__make_array(new_capacity)#callling make array method
@@ -159,7 +167,9 @@ L.append(100)
 L.append(45)
 
 print(len(L))
-print(L)
+print(L)          # calls str(L) -> L.__str__() -> writes to stdout
+# print(str(L))     # explicit str() conversion, same result
+# print(L.__str__())# direct call (avoid in normal code; prefer print/str)
 print(L[0])
 L.pop()
 print(L)
@@ -171,6 +181,8 @@ print(L)
 del L[3]
 print(L)
 L.remove(3.4)
+print(L)
+L.extend(L)
 print(L)
 
 # L = MeraList()          #──▶ __init__ (size=1, n=0, A=[<1 slot>])
