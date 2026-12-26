@@ -172,4 +172,17 @@ del L[3]
 print(L)
 L.remove(3.4)
 print(L)
+
+# L = MeraList()          #──▶ __init__ (size=1, n=0, A=[<1 slot>])
+# print(L)                #──▶ __str__  ──▶ "[]"
+# print(len(L))           #──▶ __len__  ──▶ 0
+# L.append(...) x5        #──▶ normal method (resizes 1→2→4→8 via __make_array / __resize)
+# print(len(L))           #──▶ __len__  ──▶ 5
+# print(L)                #──▶ __str__  ──▶ "[hello,3.4,True,100,45]"
+# print(L[0])             #──▶ __getitem__(0) ──▶ "hello"
+# L.pop()                 #──▶ normal method (n: 5 → 4)
+# print(L)                #──▶ __str__  ──▶ "[hello,3.4,True,100]"
+# L.insert(0, 90)         #──▶ normal method (n: 4 → 5)
+# del L[3]                #──▶ __delitem__(3) (shifts left, n: 5 → 4)
+# L.remove(3.4)           #──▶ find(3.4) → __delitem__(pos) (n: 4 → 3)
 # %%
